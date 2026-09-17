@@ -188,12 +188,15 @@
                     "hidePassive": false,
                     "id": "Tray",
                     "pinned": [
-                        "tray-icon tray app main"
+                        "tray-icon tray app main",
+                        "Keyboard - English (US)",
+                        "Telegram Desktop",
+                        "tray-icon tray app clash-verge-rev-tray"
                     ]
                 },
                 {
                     "deviceNativePath": "__default__",
-                    "displayMode": "graphic-clean",
+                    "displayMode": "graphic",
                     "hideIfIdle": false,
                     "hideIfNotDetected": true,
                     "id": "Battery",
@@ -511,8 +514,8 @@
         "respectExpireTimeout": false,
         "saveToHistory": {
             "critical": true,
-            "low": true,
-            "normal": true
+            "low": false,
+            "normal": false
         },
         "sounds": {
             "criticalSoundFile": "",
@@ -639,7 +642,7 @@
         "enableUserTheming": false
     },
     "ui": {
-        "boxBorderEnabled": true,
+        "boxBorderEnabled": false,
         "fontDefault": "Sans Serif",
         "fontDefaultScale": 1,
         "fontFixed": "monospace",

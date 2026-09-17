@@ -269,7 +269,7 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "qs" "-c" "noctalia-shell"
+spawn-at-startup "noctalia"
 spawn-at-startup "swaybg" "-i" "/home/lauv/Documents/Image/backgroud/wall.jpg"
 // spawn-at-startup "~/.config/niri/tracker.sh"
 workspace "terminal"
@@ -380,7 +380,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+Semicolon hotkey-overlay-title="Run an Application: rofi" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+    Mod+Semicolon hotkey-overlay-title="Run an Application: rofi" { spawn-sh "noctalia msg panel-toggle launcher"; }
     // Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "rofi" "-show" "drun"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
