@@ -1,0 +1,36 @@
+# Fix short option completion of yay
+#
+# Problem:
+#   Fish 4.8.0 regression: second-level short option completions
+#   for pacman/paru/yay are broken.
+#
+#   https://github.com/fish-shell/fish-shell/issues/12857
+#
+#   Fish fixed pacman, but paru/yay are still affected.
+#
+# Solution:
+#   Port pacman's fix to yay.
+#
+--- /usr/share/fish/vendor_completions.d/yay.fish	2026-06-20 12:22:36.000000000 +0800
++++ yay.fish	2026-09-17 23:38:44.778919049 +0800
+@@ -35,13 +35,13 @@
+ complete -c $progname -n "$noopt" -a "-Q" -d "Query the package database"
+
+ # Primary operations
+-complete -c $progname -s D -f -l database -n "$noopt" -d 'Modify the package database'
+-complete -c $progname -s Q -f -l query -n "$noopt" -d 'Query the package database'
+-complete -c $progname -s R -f -l remove -n "$noopt" -d 'Remove packages from the system'
+-complete -c $progname -s S -f -l sync -n "$noopt" -d 'Synchronize packages'
+-complete -c $progname -s T -f -l deptest -n "$noopt" -d 'Check dependencies'
+-complete -c $progname -s U -l upgrade -n "$noopt" -d 'Upgrade or add a local package'
+-complete -c $progname -s F -f -l files -n "$noopt" -d 'Query the files database'
++complete -c $progname -s D -f -l database -n "$noopt; or __fish_contains_opt -s D database" -d 'Modify the package database'
++complete -c $progname -s Q -f -l query -n "$noopt; or __fish_contains_opt -s Q query" -d 'Query the package database'
++complete -c $progname -s R -f -l remove -n "$noopt; or __fish_contains_opt -s R remove" -d 'Remove packages from the system'
++complete -c $progname -s S -f -l sync -n "$noopt; or __fish_contains_opt -s S sync" -d 'Synchronize packages'
++complete -c $progname -s T -f -l deptest -n "$noopt; or __fish_contains_opt -s T deptest" -d 'Check dependencies'
++complete -c $progname -s U -f -l upgrade -n "$noopt; or __fish_contains_opt -s U upgrade" -d 'Upgrade or add a local package'
++complete -c $progname -s F -f -l files -n "$noopt; or __fish_contains_opt -s F files" -d 'Query the files database'
+ complete -c $progname -s B -f -l build -n "$noopt" -d 'Build from a local PKGBUILD'
+ complete -c $progname -s V -f -l version -d 'Display version and exit'
+ complete -c $progname -s h -f -l help -d 'Display help'
