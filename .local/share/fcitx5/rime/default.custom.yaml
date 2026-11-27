@@ -1,0 +1,19 @@
+patch:
+  __include: rime_ice_suggestion:/
+
+  schema_list/+:
+    - schema: wubi86
+
+  # 候选词选择
+  selector:
+    bindings:
+      Up: previous_page
+      Down: next_page
+      Left: previous_candidate
+      Right: next_candidate
+
+  # 左右键不再移动 preedit 拼音
+  navigator:
+    bindings:
+      Left: noop
+      Right: noop
