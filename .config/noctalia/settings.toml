@@ -1,9 +1,11 @@
+config_version = 20
+
 [bar.default]
 center = [ "group:g1" ]
-end = [ "group:g3", "tray", "group:g2", "control-center", "session", "privacy" ]
+end = [ "media", "group:g3", "tray", "group:g2", "control-center", "session", "privacy" ]
 margin_ends = 0
 radius = 0
-start = [ "group:g4", "workspaces", "media" ]
+start = [ "group:g4", "workspaces", "active_window" ]
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -13,7 +15,7 @@ start = [ "group:g4", "workspaces", "media" ]
     enabled = true
     fill = "surface_container"
     id = "g2"
-    members = [ "clipboard", "network", "bluetooth", "volume", "brightness", "battery" ]
+    members = [ "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "theme_mode" ]
     opacity = 1.0
     padding = 6.0
 
@@ -24,7 +26,7 @@ start = [ "group:g4", "workspaces", "media" ]
     enabled = true
     fill = "surface_container"
     id = "g1"
-    members = [ "notifications", "clock" ]
+    members = [ "notifications", "clock", "calendar" ]
     opacity = 1.0
     padding = 6.0
 
@@ -33,7 +35,7 @@ start = [ "group:g4", "workspaces", "media" ]
     accordion_direction = "end"
     border = "primary"
     border_width = 1.0
-    enabled = true
+    enabled = false
     fill = "surface_container"
     id = "g4"
     members = [ "launcher", "wallpaper" ]
@@ -103,6 +105,9 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
 [osd.kinds]
 keyboard_layout = false
 
+[plugins]
+enabled = [ "cwhirly/lunar-calendar" ]
+
 [shell]
 clipboard_enabled = false
 lang = "en"
@@ -136,11 +141,19 @@ hide_when_no_connected_device = true
 [widget.brightness]
 show_label = false
 
+[widget.calendar]
+font_scale = 0.98
+show_glyph = false
+type = "cwhirly/lunar-calendar:calendar"
+
 [widget.clipboard]
 enabled = false
 
 [widget.control-center]
 enabled = false
+
+[widget.cpu]
+visualization = "none"
 
 [widget.media]
 hide_when_no_media = true
@@ -149,11 +162,14 @@ hide_when_no_media = true
 show_label = false
 
 [widget.network_rx]
-visualization = "graph"
+visualization = "none"
 
 [widget.privacy]
 active_color = "#F71705"
 hide_inactive = true
+
+[widget.ram]
+visualization = "none"
 
 [widget.session]
 enabled = false
