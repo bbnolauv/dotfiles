@@ -1,7 +1,7 @@
 # vim:fileencoding=utf-8:foldmethod=marker:foldlevel=99
 
 # Fonts {{{
-font-family = "JetbrainsMono Nerd Font"
+font-family = "JetBrains Mono"
 font-size = 11
 # }}}
 
